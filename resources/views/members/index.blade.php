@@ -35,6 +35,11 @@
 
         </tbody>
     </table>
+
+    <div id="vue-app">
+         <h2>@{{ message }}</h2>
+    </div>
+
     @endsection
 
 
