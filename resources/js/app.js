@@ -1,15 +1,8 @@
 import { createApp, h } from "vue";
+import MemberTable from "./components/members/MemberTable.vue";
 
-const app = createApp({
-    data() {
-        return {
-            message: "Hello from Vue 3 + Laravel!",
-        };
-    },
-
+createApp({
     render() {
-        return h("h2", this.message);
+        return h(MemberTable);
     },
-});
-
-app.mount("#vue-app");
+}).mount("#vue-app");
