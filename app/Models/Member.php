@@ -11,6 +11,7 @@ class Member extends Model
         'email',
         'phone',
         'address',
+        'status',
     ];
     public function loans()
     {

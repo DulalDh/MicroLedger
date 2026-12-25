@@ -49,6 +49,7 @@ return [
     'create_member_title' => 'Add a member',
     'edit_member_title' => 'Edit member details',
     'create_member_button' => 'Create member',
+    'add_member' => 'Add Member',
     'update_member_button' => 'Save changes',
     'member_not_found_title' => 'Member not found',
     'member_not_found_message' => 'The member you are looking for does not exist.',

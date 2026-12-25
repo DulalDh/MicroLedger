@@ -49,6 +49,7 @@ return [
     'create_member_title' => 'নতুন সদস্য যোগ করুন',
     'edit_member_title' => 'সদস্যের তথ্য সম্পাদনা',
     'create_member_button' => 'সদস্য তৈরি করুন',
+    'add_member' => 'সদস্য যোগ করুন',
     'update_member_button' => 'তথ্য সংরক্ষণ করুন',
     'member_not_found_title' => 'সদস্য পাওয়া যায়নি',
     'member_not_found_message' => 'আপনার খোঁজা সদস্যটি পাওয়া যায়নি।',

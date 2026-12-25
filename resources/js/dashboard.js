@@ -136,3 +136,7 @@ document.querySelector('[data-sidebar-toggle]')?.addEventListener('click', () =>
     savePreference('microledger.sidebar-collapsed', String(collapsed));
     updateSidebar(collapsed);
 });
+
+document.querySelectorAll('[data-dismiss-alert]').forEach((button) => {
+    button.addEventListener('click', () => button.closest('[role="status"]')?.remove());
+});

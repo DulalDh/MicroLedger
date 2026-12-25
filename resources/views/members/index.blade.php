@@ -4,6 +4,32 @@
 @section('title-key', 'members_title')
 
 @section('content')
+    @if (session('success'))
+        <div role="status" aria-live="polite" class="mb-5 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-800 shadow-sm dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-200">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/70 dark:text-emerald-300" aria-hidden="true">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"></path>
+                </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+                <p class="font-semibold">{{ session('success') }}</p>
+            </div>
+            <button type="button" data-dismiss-alert aria-label="Dismiss success message" title="Dismiss success message" class="-mr-1 grid size-8 shrink-0 place-items-center rounded-lg text-emerald-700 transition hover:bg-emerald-100 hover:text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 dark:text-emerald-300 dark:hover:bg-emerald-900/70 dark:hover:text-emerald-100 dark:focus:ring-offset-emerald-950">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"></path>
+                </svg>
+            </button>
+        </div>
+    @endif
+    <div class="flex items-end ">
+        <a href="{{ route('members.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 dark:focus:ring-offset-slate-950">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span data-i18n="add_member">{{ __('dashboard.add_member') }}</span>
+        </a>
+    </div>
+    <br/>
     <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div class="overflow-x-auto">
             <table class="w-full min-w-[760px] border-collapse text-left text-sm">
