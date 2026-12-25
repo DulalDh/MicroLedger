@@ -2,30 +2,32 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Member;
 use Illuminate\Http\Request;
 
 class MemberController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-    $members = [
-        ['name' => 'Dulal', 'status' => 'Active', 'id' => 1],
-        ['name' => 'Nasrin', 'status' => 'Active', 'id' => 2],
-        ['name' => 'Rimon', 'status' => 'Inactive', 'id' => 3],
-        ['name' => 'Rifat', 'status' => 'Active', 'id' => 4],
-    ];
-        return view('members.index', compact('members'));
+        $search = trim((string) $request->input('search', ''));
+        $members = Member::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%");
+            })
+            ->get();
+
+        return view('members.index', compact('members', 'search'));
     }
 
     public function create()
     {
         return view('members.create');
-    }   
+    }
 
     public function store(Request $request)
     {
         dump($request->all());
-    }   
+    }
 
     public function edit($id)
     {
@@ -38,7 +40,7 @@ class MemberController extends Controller
 
         $member = collect($members)->firstWhere('id', $id);
 
-        if (!$member) {
+        if (! $member) {
             abort(404);
         }
 
@@ -49,5 +51,5 @@ class MemberController extends Controller
     {
         dump($request->all());
         dump($id);
-    } 
+    }
 }
