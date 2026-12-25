@@ -20,6 +20,7 @@ return [
     'members_description' => 'Find and manage your organization’s member records.',
     'name' => 'Member name',
     'phone' => 'Phone number',
+    'email' => 'Email address',
     'address' => 'Address',
     'status' => 'Status',
     'joined' => 'Joined',

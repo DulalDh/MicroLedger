@@ -11,7 +11,7 @@
         description-key="members_description"
     />
 
-    <form action="{{ route('members.update', ['id' => $member['id']]) }}" method="POST" class="max-w-2xl space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
+    <form action="{{ route('members.update', ['id' => $member['id']]) }}" method="POST" class="mx-auto w-full max-w-2xl space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
         @csrf
         @method('PUT')
         <div class="grid gap-2">

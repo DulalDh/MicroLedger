@@ -11,11 +11,15 @@
         description-key="members_description"
     />
 
-    <form action="{{ route('members.store') }}" method="POST" class="max-w-2xl space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
+    <form action="{{ route('members.store') }}" method="POST" class="mx-auto w-full max-w-2xl space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
         @csrf
         <div class="grid gap-2">
             <label for="name" class="text-sm font-semibold text-slate-700 dark:text-slate-200" data-i18n="name">{{ __('dashboard.name') }}</label>
             <input type="text" name="name" id="name" required class="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 dark:border-slate-700 dark:bg-slate-950 dark:text-white">
+        </div>
+        <div class="grid gap-2">
+            <label for="email" class="text-sm font-semibold text-slate-700 dark:text-slate-200" data-i18n="email">{{ trans()->has('dashboard.email') ? __('dashboard.email') : 'Email' }}</label>
+            <input type="email" name="email" id="email" class="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 dark:border-slate-700 dark:bg-slate-950 dark:text-white">
         </div>
         <div class="grid gap-2">
             <label for="phone" class="text-sm font-semibold text-slate-700 dark:text-slate-200" data-i18n="phone">{{ __('dashboard.phone') }}</label>
