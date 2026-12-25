@@ -3,20 +3,48 @@
 namespace App\Http\Controllers;
 
 use App\Models\Member;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 class MemberController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $search = trim((string) $request->input('search', ''));
+        $allowedSortColumns = ['name', 'phone', 'status', 'created_at'];
+        $sort = $request->query('sort', 'created_at');
+        $direction = $request->query('direction', 'desc');
+
+        if (! in_array($sort, $allowedSortColumns, true)) {
+            $sort = 'created_at';
+        }
+
+        if (! in_array($direction, ['asc', 'desc'], true)) {
+            $direction = 'desc';
+        }
+
         $members = Member::query()
             ->when($search !== '', function ($query) use ($search) {
-                $query->where('name', 'like', "%{$search}%");
+                $query->where(function ($query) use ($search) {
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('phone', 'like', "%{$search}%");
+                });
             })
-            ->get();
+            ->orderBy($sort, $direction)
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('members.index', compact('members', 'search'));
+        $memberCount = Member::count();
+        $activeMemberCount = Member::whereRaw('LOWER(status) = ?', ['active'])->count();
+
+        return view('members.index', compact(
+            'members',
+            'search',
+            'sort',
+            'direction',
+            'memberCount',
+            'activeMemberCount',
+        ));
     }
 
     public function create()
