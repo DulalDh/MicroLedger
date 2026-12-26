@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Member;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MemberController extends Controller
 {
@@ -14,11 +16,13 @@ class MemberController extends Controller
 
         return view('members.index', compact('members'));
     }
+
     public function create(): View
     {
         return view('members.create');
     }
-    public function store(Request $request)
+
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
@@ -34,10 +38,30 @@ class MemberController extends Controller
             ->route('members.index')
             ->with('success', 'Member created successfully.');
     }
+
     public function edit(int $id): View
     {
         $member = Member::findOrFail($id);
 
         return view('members.edit', compact('member'));
+    }
+
+    public function update(Request $request, int $id): RedirectResponse
+    {
+        $member = Member::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['nullable', 'email', 'unique:members,email,' . $member->id],
+            'phone' => ['required', 'string', 'max:20', 'unique:members,phone,' . $member->id],
+            'address' => ['nullable', 'string'],
+            'status' => ['required', 'in:active,inactive'],
+        ]);
+
+        $member->update($validated);
+
+        return redirect()
+            ->route('members.index')
+            ->with('success', 'Member updated successfully.');
     }
 }
