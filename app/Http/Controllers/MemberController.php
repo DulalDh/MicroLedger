@@ -34,4 +34,10 @@ class MemberController extends Controller
             ->route('members.index')
             ->with('success', 'Member created successfully.');
     }
+    public function edit(int $id): View
+    {
+        $member = Member::findOrFail($id);
+
+        return view('members.edit', compact('member'));
+    }
 }

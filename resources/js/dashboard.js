@@ -140,3 +140,24 @@ document.querySelector('[data-sidebar-toggle]')?.addEventListener('click', () =>
 document.querySelectorAll('[data-dismiss-alert]').forEach((button) => {
     button.addEventListener('click', () => button.closest('[role="status"]')?.remove());
 });
+
+const clearValidationError = (field) => {
+    if (field.getAttribute('aria-invalid') !== 'true') {
+        return;
+    }
+
+    const errorId = field.getAttribute('aria-describedby');
+    if (errorId) {
+        document.getElementById(errorId)?.remove();
+        field.removeAttribute('aria-describedby');
+    }
+
+    field.setAttribute('aria-invalid', 'false');
+    field.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-500/15', 'dark:border-red-500');
+    field.classList.add('border-slate-200', 'focus:border-teal-600', 'focus:ring-teal-600/15', 'dark:border-slate-700');
+};
+
+document.querySelectorAll('form [aria-invalid="true"]').forEach((field) => {
+    field.addEventListener('input', () => clearValidationError(field));
+    field.addEventListener('change', () => clearValidationError(field));
+});
