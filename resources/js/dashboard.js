@@ -141,6 +141,50 @@ document.querySelectorAll('[data-dismiss-alert]').forEach((button) => {
     button.addEventListener('click', () => button.closest('[role="status"]')?.remove());
 });
 
+const confirmationDialog = document.querySelector('[data-confirmation-dialog]');
+
+if (confirmationDialog) {
+    const confirmationMessage = confirmationDialog.querySelector('[data-confirmation-message]');
+    const cancelButton = confirmationDialog.querySelector('[data-confirmation-cancel]');
+    const acceptButton = confirmationDialog.querySelector('[data-confirmation-accept]');
+    let pendingForm = null;
+
+    document.querySelectorAll('[data-confirmation-form]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            if (form.dataset.confirmed === 'true') {
+                delete form.dataset.confirmed;
+                return;
+            }
+
+            event.preventDefault();
+            pendingForm = form;
+
+            const message = translationFor(page.lang, form.dataset.confirmationMessageKey)
+                .replace(':name', form.dataset.memberName ?? '');
+
+            confirmationMessage.textContent = message;
+            confirmationDialog.showModal();
+            cancelButton.focus();
+        });
+    });
+
+    cancelButton.addEventListener('click', () => confirmationDialog.close());
+    confirmationDialog.addEventListener('close', () => {
+        pendingForm = null;
+    });
+    acceptButton.addEventListener('click', () => {
+        if (!pendingForm) {
+            return;
+        }
+
+        const form = pendingForm;
+        pendingForm = null;
+        form.dataset.confirmed = 'true';
+        confirmationDialog.close();
+        form.requestSubmit();
+    });
+}
+
 const clearValidationError = (field) => {
     if (field.getAttribute('aria-invalid') !== 'true') {
         return;

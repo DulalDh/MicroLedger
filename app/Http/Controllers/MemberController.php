@@ -62,4 +62,18 @@ class MemberController extends Controller
             ->route('members.index')
             ->with('success', 'Member updated successfully.');
     }
+    public function toggleStatus(int $id): RedirectResponse
+    {
+        $member = Member::findOrFail($id);
+
+        $member->update([
+            'status' => $member->status === 'active'
+                ? 'inactive'
+                : 'active',
+        ]);
+
+        return redirect()
+            ->route('members.index')
+            ->with('success', 'Member status updated successfully.');
+    }
 }

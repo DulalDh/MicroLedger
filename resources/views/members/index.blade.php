@@ -57,13 +57,50 @@
                                 </span>
                             </td>
                             <td class="whitespace-nowrap px-5 py-4 text-slate-500 dark:text-slate-400">{{ $member->created_at?->translatedFormat('d M Y') ?? '—' }}</td>
-                            <td class="px-5 py-4 text-center">
-                                <a href="{{ route('members.edit', ['id' => $member->id]) }}" aria-label="Edit {{ $member->name }}" title="Edit {{ $member->name }}" class="inline-grid size-9 place-items-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700 transition hover:border-teal-300 hover:bg-teal-100 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 dark:border-teal-900/70 dark:bg-teal-950/50 dark:text-teal-300 dark:hover:border-teal-800 dark:hover:bg-teal-900/70 dark:hover:text-teal-200 dark:focus:ring-offset-slate-900">
-                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6.5l4 4M4 20l4.5-1 10-10a2.828 2.828 0 0 0-4-4l-10 10L4 20Z"></path>
-                                    </svg>
-                                </a>
+                
+                            <td class="px-5 py-4">
+                                <div class="flex items-center justify-center gap-2">
+
+                                    {{-- Edit Member --}}
+                                    <a
+                                        href="{{ route('members.edit', ['id' => $member->id]) }}"
+                                        aria-label="Edit {{ $member->name }}"
+                                        title="Edit {{ $member->name }}"
+                                        class="inline-grid size-9 place-items-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700 transition hover:bg-teal-100 dark:border-teal-900/70 dark:bg-teal-950/50 dark:text-teal-300"
+                                    >
+                                        <svg class="size-4" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M13.5 6.5l4 4M4 20l4.5-1 10-10a2.828 2.828 0 0 0-4-4l-10 10L4 20Z">
+                                            </path>
+                                        </svg>
+                                    </a>
+
+                                    {{-- Activate / Deactivate --}}
+                                    <form
+                                        action="{{ route('members.toggle-status', ['id' => $member->id]) }}"
+                                        method="POST"
+                                        data-confirmation-form
+                                        data-confirmation-message-key="{{ $isActive ? 'confirm_deactivate_member' : 'confirm_activate_member' }}"
+                                        data-member-name="{{ $member->name }}"
+                                    >
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <button
+                                            type="submit"
+                                            class="inline-flex min-h-9 items-center gap-2 rounded-xl border border-teal-200 bg-white px-3 text-xs font-semibold text-teal-800 shadow-sm transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-900 hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 active:scale-[0.98] dark:border-teal-800/80 dark:bg-slate-900 dark:text-teal-300 dark:hover:border-teal-700 dark:hover:bg-teal-950/60 dark:hover:text-teal-200 dark:focus-visible:ring-offset-slate-900"
+                                        >
+                                            <svg class="size-4 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9m6.36-6.36a9 9 0 1 1-12.72 0"></path>
+                                            </svg>
+                                            <span data-i18n="{{ $isActive ? 'deactivate_member' : 'activate_member' }}">{{ $isActive ? __('dashboard.deactivate_member') : __('dashboard.activate_member') }}</span>
+                                        </button>
+                                    </form>
+
+                                </div>
                             </td>
+
                         </tr>
                     @empty
                         <tr>
@@ -77,4 +114,13 @@
             </table>
         </div>
     </section>
+
+    <x-confirmation-dialog
+        title-key="confirm_status_change_title"
+        :title="__('dashboard.confirm_status_change_title')"
+        cancel-key="cancel"
+        :cancel-label="__('dashboard.cancel')"
+        confirm-key="confirm"
+        :confirm-label="__('dashboard.confirm')"
+    />
 @endsection
