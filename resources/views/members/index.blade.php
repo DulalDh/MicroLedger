@@ -40,6 +40,7 @@
                         <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="address">{{ __('dashboard.address') }}</th>
                         <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="status">{{ __('dashboard.status') }}</th>
                         <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="joined">{{ __('dashboard.joined') }}</th>
+                        <th scope="col" class="px-5 py-3.5 text-center font-semibold" data-i18n="actions">{{ __('dashboard.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -56,10 +57,17 @@
                                 </span>
                             </td>
                             <td class="whitespace-nowrap px-5 py-4 text-slate-500 dark:text-slate-400">{{ $member->created_at?->translatedFormat('d M Y') ?? '—' }}</td>
+                            <td class="px-5 py-4 text-center">
+                                <a href="{{ route('members.edit', ['id' => $member->id]) }}" aria-label="Edit {{ $member->name }}" title="Edit {{ $member->name }}" class="inline-grid size-9 place-items-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700 transition hover:border-teal-300 hover:bg-teal-100 hover:text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 dark:border-teal-900/70 dark:bg-teal-950/50 dark:text-teal-300 dark:hover:border-teal-800 dark:hover:bg-teal-900/70 dark:hover:text-teal-200 dark:focus:ring-offset-slate-900">
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6.5l4 4M4 20l4.5-1 10-10a2.828 2.828 0 0 0-4-4l-10 10L4 20Z"></path>
+                                    </svg>
+                                </a>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-14 text-center">
+                            <td colspan="6" class="px-5 py-14 text-center">
                                 <span class="mx-auto mb-3 grid size-11 place-items-center rounded-full bg-slate-100 text-xl text-slate-400 dark:bg-slate-800">♙</span>
                                 <p class="font-medium text-slate-700 dark:text-slate-200" data-i18n="no_members">{{ __('dashboard.no_members') }}</p>
                             </td>
