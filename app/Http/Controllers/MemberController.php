@@ -29,7 +29,6 @@ class MemberController extends Controller
             'email' => ['nullable', 'email', 'unique:members,email'],
             'phone' => ['required', 'string', 'max:20', 'unique:members,phone'],
             'address' => ['nullable', 'string'],
-            'status' => ['required', 'in:active,inactive'],
         ]);
 
         Member::create($validated);
@@ -55,7 +54,6 @@ class MemberController extends Controller
             'email' => ['nullable', 'email', 'unique:members,email,' . $member->id],
             'phone' => ['required', 'string', 'max:20', 'unique:members,phone,' . $member->id],
             'address' => ['nullable', 'string'],
-            'status' => ['required', 'in:active,inactive'],
         ]);
 
         $member->update($validated);
