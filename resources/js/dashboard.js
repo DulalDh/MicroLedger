@@ -188,6 +188,9 @@ if (memberSearchForm) {
     const memberSearchSpinner = memberSearchForm.querySelector(
         "[data-member-search-spinner]",
     );
+    const memberStatusFilter = memberSearchForm.querySelector(
+        "[data-member-status-filter]",
+    );
     const memberTableLoading = document.querySelector(
         "[data-member-table-loading]",
     );
@@ -219,6 +222,12 @@ if (memberSearchForm) {
             showMemberSearchLoading();
             memberSearchForm.requestSubmit();
         }, 1000);
+    });
+
+    memberStatusFilter?.addEventListener("change", () => {
+        window.clearTimeout(searchDebounce);
+        showMemberSearchLoading();
+        memberSearchForm.requestSubmit();
     });
 
     memberSearchForm.addEventListener("submit", () => {

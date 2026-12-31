@@ -6,13 +6,13 @@ use App\Models\Member;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class MemberController extends Controller
 {
     public function index(Request $request): View
     {
         $search = $request->input('search');
+        $status = $request->input('status');
 
         $query = Member::query();
 
@@ -23,9 +23,14 @@ class MemberController extends Controller
                 ->orWhere('address', 'like', "%{$search}%");
         }
 
+        // Filter Members by Status
+        if (in_array($status, ['active', 'inactive'], true)) {
+            $query->where('status', $status);
+        }
+
         $members = $query->get();
 
-        return view('members.index', compact('members', 'search'));
+        return view('members.index', compact('members', 'search', 'status'));
     }
 
     public function create(): View
@@ -62,8 +67,8 @@ class MemberController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'email' => ['nullable', 'email', 'unique:members,email,' . $member->id],
-            'phone' => ['required', 'string', 'max:20', 'unique:members,phone,' . $member->id],
+            'email' => ['nullable', 'email', 'unique:members,email,'.$member->id],
+            'phone' => ['required', 'string', 'max:20', 'unique:members,phone,'.$member->id],
             'address' => ['nullable', 'string'],
         ]);
 
@@ -73,6 +78,7 @@ class MemberController extends Controller
             ->route('members.index')
             ->with('success', 'Member updated successfully.');
     }
+
     public function toggleStatus(int $id): RedirectResponse
     {
         $member = Member::findOrFail($id);

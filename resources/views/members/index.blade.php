@@ -35,8 +35,19 @@
     </div>
 
     {{-- Search - Right --}}
-    <form action="{{ route('members.index') }}" method="GET" class="w-96 shrink-0" data-member-search-form>
-        <div class="relative">
+    <form action="{{ route('members.index') }}" method="GET" class="flex shrink-0 items-center gap-2" data-member-search-form>
+        <select
+            name="status"
+            aria-label="{{ __('dashboard.filter_members_by_status') }}"
+            data-i18n-aria-label="filter_members_by_status"
+            data-member-status-filter
+            class="h-11 w-36 shrink-0 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+        >
+            <option value="all" data-i18n="all_statuses" @selected(request('status', 'all') === 'all')>{{ __('dashboard.all_statuses') }}</option>
+            <option value="active" data-i18n="active" @selected(request('status') === 'active')>{{ __('dashboard.active') }}</option>
+            <option value="inactive" data-i18n="inactive" @selected(request('status') === 'inactive')>{{ __('dashboard.inactive') }}</option>
+        </select>
+        <div class="relative w-96 shrink-0">
             <span class="pointer-events-none absolute bottom-0 left-4 top-0 z-10 flex items-center text-slate-400 dark:text-slate-500" aria-hidden="true">
                 <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>
@@ -48,8 +59,10 @@
                 name="search"
                 id="search"
                 value="{{ request('search') }}"
-                placeholder="Search by name, phone, or email"
-                aria-label="Search members by name, phone, or email"
+                placeholder="{{ __('dashboard.search_members_placeholder') }}"
+                data-i18n-placeholder="search_members_placeholder"
+                aria-label="{{ __('dashboard.search_members_aria_label') }}"
+                data-i18n-aria-label="search_members_aria_label"
                 autocomplete="off"
                 aria-controls="members-table"
                 data-member-search-input
