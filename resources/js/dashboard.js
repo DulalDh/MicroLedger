@@ -188,7 +188,21 @@ if (memberSearchForm) {
     const memberSearchSpinner = memberSearchForm.querySelector(
         "[data-member-search-spinner]",
     );
+    const memberSearchFocusKey = "microledger.member-search-focus";
     let searchDebounce;
+
+    try {
+        if (window.sessionStorage.getItem(memberSearchFocusKey) === "true") {
+            window.sessionStorage.removeItem(memberSearchFocusKey);
+            memberSearchInput?.focus({ preventScroll: true });
+            memberSearchInput?.setSelectionRange(
+                memberSearchInput.value.length,
+                memberSearchInput.value.length,
+            );
+        }
+    } catch (error) {
+        // Search still works when browser storage is unavailable.
+    }
 
     const showMemberSearchLoading = () => {
         memberSearchSpinner?.classList.remove("hidden");
@@ -206,6 +220,12 @@ if (memberSearchForm) {
     memberSearchForm.addEventListener("submit", () => {
         window.clearTimeout(searchDebounce);
         showMemberSearchLoading();
+
+        try {
+            window.sessionStorage.setItem(memberSearchFocusKey, "true");
+        } catch (error) {
+            // Search still works when browser storage is unavailable.
+        }
     });
 }
 
