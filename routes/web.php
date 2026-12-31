@@ -16,4 +16,5 @@ Route::middleware(SetDashboardLocale::class)->group(function (): void {
     Route::put('/members/{id}', [MemberController::class, 'update'])->name('members.update');
     Route::patch('/members/{id}/status', [MemberController::class, 'toggleStatus'])->name('members.toggle-status');
     Route::get('/members/{member}/loans', [LoanController::class, 'index'])->name('loans.index');
+    Route::get('/members/{id}', [MemberController::class, 'show'])->name('members.show');
 });
