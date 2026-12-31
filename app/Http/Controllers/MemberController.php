@@ -28,7 +28,7 @@ class MemberController extends Controller
             $query->where('status', $status);
         }
 
-        $members = $query->get();
+        $members = $query->latest()->paginate(10)->withQueryString();
 
         return view('members.index', compact('members', 'search', 'status'));
     }

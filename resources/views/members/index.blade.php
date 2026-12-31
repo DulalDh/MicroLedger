@@ -161,6 +161,7 @@
                 </tbody>
             </table>
         </div>
+        {{ $members->links('members.pagination') }}
         <div class="absolute inset-0 z-20 hidden place-items-center bg-white/70 backdrop-blur-[1px] dark:bg-slate-950/65" data-member-table-loading role="status" aria-label="Loading members">
             <svg class="size-8 animate-spin text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"></circle>
