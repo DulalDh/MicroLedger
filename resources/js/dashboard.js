@@ -188,6 +188,9 @@ if (memberSearchForm) {
     const memberSearchSpinner = memberSearchForm.querySelector(
         "[data-member-search-spinner]",
     );
+    const memberTableLoading = document.querySelector(
+        "[data-member-table-loading]",
+    );
     const memberSearchFocusKey = "microledger.member-search-focus";
     let searchDebounce;
 
@@ -207,6 +210,7 @@ if (memberSearchForm) {
     const showMemberSearchLoading = () => {
         memberSearchSpinner?.classList.remove("hidden");
         memberSearchInput?.setAttribute("aria-busy", "true");
+        memberTableLoading?.classList.replace("hidden", "grid");
     };
 
     memberSearchInput?.addEventListener("input", () => {

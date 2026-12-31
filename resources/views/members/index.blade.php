@@ -65,7 +65,7 @@
     </form>
 
 </div>
-    <section class="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <section class="relative mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div class="min-h-0 flex-1 overflow-auto" id="members-table">
             <table class="w-full min-w-[760px] border-separate border-spacing-0 text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-950 dark:text-slate-400">
@@ -147,6 +147,12 @@
                     @endforelse
                 </tbody>
             </table>
+        </div>
+        <div class="absolute inset-0 z-20 hidden place-items-center bg-white/70 backdrop-blur-[1px] dark:bg-slate-950/65" data-member-table-loading role="status" aria-label="Loading members">
+            <svg class="size-8 animate-spin text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"></circle>
+                <path class="opacity-90" fill="currentColor" d="M12 3a9 9 0 0 1 9 9h-3a6 6 0 0 0-6-6V3Z"></path>
+            </svg>
         </div>
     </section>
     </div>
