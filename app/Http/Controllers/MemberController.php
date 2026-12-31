@@ -10,11 +10,22 @@ use Illuminate\Validation\Rule;
 
 class MemberController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $members = Member::all();
+        $search = $request->input('search');
 
-        return view('members.index', compact('members'));
+        $query = Member::query();
+
+        if ($search) {
+            $query->where('name', 'like', "%{$search}%")
+                ->orWhere('phone', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%")
+                ->orWhere('address', 'like', "%{$search}%");
+        }
+
+        $members = $query->get();
+
+        return view('members.index', compact('members', 'search'));
     }
 
     public function create(): View

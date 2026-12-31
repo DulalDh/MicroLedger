@@ -22,16 +22,51 @@
             </button>
         </div>
     @endif
+<div class="flex flex-row items-center justify-between gap-3">
+
+    {{-- Add Member - Left --}}
     <div class="flex shrink-0 items-end">
-        <a href="{{ route('members.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 dark:focus:ring-offset-slate-950">
+        <a href="{{ route('members.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800">
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" d="M12 5v14M5 12h14"></path>
             </svg>
             <span data-i18n="add_member">{{ __('dashboard.add_member') }}</span>
         </a>
     </div>
+
+    {{-- Search - Right --}}
+    <form action="{{ route('members.index') }}" method="GET" class="w-96 shrink-0" data-member-search-form>
+        <div class="relative">
+            <span class="pointer-events-none absolute bottom-0 left-4 top-0 z-10 flex items-center text-slate-400 dark:text-slate-500" aria-hidden="true">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path stroke-linecap="round" d="m16 16 4 4"></path>
+                </svg>
+            </span>
+            <input
+                type="text"
+                name="search"
+                id="search"
+                value="{{ request('search') }}"
+                placeholder="Search by name, phone, or email"
+                aria-label="Search members by name, phone, or email"
+                autocomplete="off"
+                aria-controls="members-table"
+                data-member-search-input
+                class="block w-full min-w-0 appearance-none rounded-xl border border-slate-200 bg-white px-3 py-2.5 pl-12 pr-11 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-teal-600 focus:ring-4 focus:ring-teal-600/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:hover:border-slate-600"
+            >
+            <span class="absolute right-3.5 top-1/2 hidden -translate-y-1/2 text-teal-600 dark:text-teal-400" data-member-search-spinner role="status" aria-label="Loading members">
+                <svg class="size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"></circle>
+                    <path class="opacity-90" fill="currentColor" d="M12 3a9 9 0 0 1 9 9h-3a6 6 0 0 0-6-6V3Z"></path>
+                </svg>
+            </span>
+        </div>
+    </form>
+
+</div>
     <section class="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div class="min-h-0 flex-1 overflow-auto">
+        <div class="min-h-0 flex-1 overflow-auto" id="members-table">
             <table class="w-full min-w-[760px] border-separate border-spacing-0 text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-950 dark:text-slate-400">
                     <tr>
