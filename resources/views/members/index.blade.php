@@ -4,6 +4,7 @@
 @section('title-key', 'members_title')
 
 @section('content')
+    <div class="flex h-full min-h-0 flex-col">
     @if (session('success'))
         <div role="status" aria-live="polite" class="mb-5 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-800 shadow-sm dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-200">
             <span class="grid size-8 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/70 dark:text-emerald-300" aria-hidden="true">
@@ -21,7 +22,7 @@
             </button>
         </div>
     @endif
-    <div class="flex items-end ">
+    <div class="flex shrink-0 items-end">
         <a href="{{ route('members.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 dark:focus:ring-offset-slate-950">
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" d="M12 5v14M5 12h14"></path>
@@ -29,18 +30,17 @@
             <span data-i18n="add_member">{{ __('dashboard.add_member') }}</span>
         </a>
     </div>
-    <br/>
-    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[760px] border-collapse text-left text-sm">
-                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-950/60 dark:text-slate-400">
+    <section class="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="min-h-0 flex-1 overflow-auto">
+            <table class="w-full min-w-[760px] border-separate border-spacing-0 text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-950 dark:text-slate-400">
                     <tr>
-                        <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="name">{{ __('dashboard.name') }}</th>
-                        <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="phone">{{ __('dashboard.phone') }}</th>
-                        <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="address">{{ __('dashboard.address') }}</th>
-                        <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="status">{{ __('dashboard.status') }}</th>
-                        <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="joined">{{ __('dashboard.joined') }}</th>
-                        <th scope="col" class="px-5 py-3.5 text-center font-semibold" data-i18n="actions">{{ __('dashboard.actions') }}</th>
+                        <th scope="col" class="sticky top-0 z-10 bg-slate-50 px-5 py-3.5 font-semibold dark:bg-slate-950" data-i18n="name">{{ __('dashboard.name') }}</th>
+                        <th scope="col" class="sticky top-0 z-10 bg-slate-50 px-5 py-3.5 font-semibold dark:bg-slate-950" data-i18n="phone">{{ __('dashboard.phone') }}</th>
+                        <th scope="col" class="sticky top-0 z-10 bg-slate-50 px-5 py-3.5 font-semibold dark:bg-slate-950" data-i18n="address">{{ __('dashboard.address') }}</th>
+                        <th scope="col" class="sticky top-0 z-10 bg-slate-50 px-5 py-3.5 font-semibold dark:bg-slate-950" data-i18n="status">{{ __('dashboard.status') }}</th>
+                        <th scope="col" class="sticky top-0 z-10 bg-slate-50 px-5 py-3.5 font-semibold dark:bg-slate-950" data-i18n="joined">{{ __('dashboard.joined') }}</th>
+                        <th scope="col" class="sticky top-0 z-10 bg-slate-50 px-5 py-3.5 text-center font-semibold dark:bg-slate-950" data-i18n="actions">{{ __('dashboard.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -114,6 +114,7 @@
             </table>
         </div>
     </section>
+    </div>
 
     <x-confirmation-dialog
         title-key="confirm_status_change_title"

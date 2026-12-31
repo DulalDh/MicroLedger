@@ -11,7 +11,7 @@
     ];
 @endphp
 
-<aside class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:min-h-screen lg:border-b-0 lg:border-r">
+<aside class="dashboard-sidebar border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:border-b-0 lg:border-r">
     <div class="dashboard-sidebar-brand flex items-center gap-3 px-5 py-4 lg:px-6 lg:py-6">
         <span class="grid size-10 place-items-center rounded-xl bg-teal-700 text-lg font-bold text-white">M</span>
         <div class="dashboard-brand-copy min-w-0">
@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    <nav aria-label="{{ __('dashboard.navigation') }}" data-i18n-aria-label="navigation" class="dashboard-sidebar-nav flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:px-3 lg:pb-6">
+    <nav aria-label="{{ __('dashboard.navigation') }}" data-i18n-aria-label="navigation" class="dashboard-sidebar-nav flex flex-wrap gap-1 px-3 pb-3 lg:flex-col lg:flex-nowrap lg:px-3 lg:pb-6">
         @foreach ($menuItems as $item)
             @php
                 $isActive = $item['route'] !== null && (

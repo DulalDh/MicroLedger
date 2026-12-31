@@ -21,14 +21,14 @@
     </script>
     @vite(['resources/css/app.css', 'resources/js/dashboard.js'])
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-    <div class="dashboard-shell min-h-screen lg:grid">
+<body class="h-dvh overflow-hidden bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <div class="dashboard-shell h-dvh overflow-hidden lg:grid">
         <x-dashboard.sidebar />
 
-        <div class="flex min-h-screen min-w-0 flex-col">
+        <div class="dashboard-content flex min-h-0 min-w-0 flex-col">
             <x-dashboard.topbar />
 
-            <main class="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <main class="mx-auto w-full max-w-screen-2xl min-h-0 flex-1 overflow-hidden px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
                 @yield('content')
             </main>
 
