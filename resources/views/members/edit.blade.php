@@ -12,7 +12,7 @@
     />
 
     <x-member-form
-        :action="route('members.update', ['id' => $member->id])"
+        :action="route('members.update', ['id' => $member->id, 'return_to' => request('return_to')])"
         method="PUT"
         :member="$member"
         :submit-label="__('dashboard.update_member_button')"

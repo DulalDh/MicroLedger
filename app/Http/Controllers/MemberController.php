@@ -74,8 +74,12 @@ class MemberController extends Controller
 
         $member->update($validated);
 
+        $redirectRoute = $request->input('return_to') === 'show'
+            ? 'members.show'
+            : 'members.index';
+
         return redirect()
-            ->route('members.index')
+            ->route($redirectRoute, $redirectRoute === 'members.show' ? ['id' => $member->id] : [])
             ->with('success', 'Member updated successfully.');
     }
 

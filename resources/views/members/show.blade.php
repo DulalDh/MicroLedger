@@ -18,7 +18,7 @@
             </h2>
 
             <a
-                href="{{ route('members.edit', ['id' => $member->id]) }}"
+                href="{{ route('members.edit', ['id' => $member->id, 'return_to' => 'show']) }}"
                 class="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-800"
             >
                 Edit Member
