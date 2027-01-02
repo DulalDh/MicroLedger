@@ -107,4 +107,39 @@
 
     </div>
 
+    <section class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="border-b border-slate-200 px-6 py-4 dark:border-slate-800">
+            <h2 class="text-lg font-semibold text-slate-900 dark:text-white" data-i18n="loan_list">
+                {{ __('dashboard.loan_list') }}
+            </h2>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[520px] border-collapse text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-950/60 dark:text-slate-400">
+                    <tr>
+                        <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="loan_id">{{ __('dashboard.loan_id') }}</th>
+                        <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="amount">{{ __('dashboard.amount') }}</th>
+                        <th scope="col" class="px-5 py-3.5 font-semibold" data-i18n="created_at">{{ __('dashboard.created_at') }}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    @forelse ($member->loans as $loan)
+                        <tr>
+                            <td class="px-5 py-4">{{ $loan->id }}</td>
+                            <td class="px-5 py-4">{{ $loan->amount }}</td>
+                            <td class="px-5 py-4">{{ $loan->created_at?->translatedFormat('d M Y') ?? '—' }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="3" class="px-5 py-10 text-center text-slate-500 dark:text-slate-400" data-i18n="no_loans">
+                                {{ __('dashboard.no_loans') }}
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+
 @endsection

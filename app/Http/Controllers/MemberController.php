@@ -67,8 +67,8 @@ class MemberController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'email' => ['nullable', 'email', 'unique:members,email,' . $member->id],
-            'phone' => ['required', 'string', 'max:20', 'unique:members,phone,' . $member->id],
+            'email' => ['nullable', 'email', 'unique:members,email,'.$member->id],
+            'phone' => ['required', 'string', 'max:20', 'unique:members,phone,'.$member->id],
             'address' => ['nullable', 'string'],
         ]);
 
@@ -97,9 +97,10 @@ class MemberController extends Controller
             ->route('members.index')
             ->with('success', 'Member status updated successfully.');
     }
+
     public function show(int $id): View
     {
-        $member = Member::findOrFail($id);
+        $member = Member::with('loans')->findOrFail($id);
 
         return view('members.show', compact('member'));
     }
